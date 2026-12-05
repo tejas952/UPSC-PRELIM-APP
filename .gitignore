@@ -1,0 +1,18 @@
+# Nothing generated should be committed by accident
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.playwright-cli/
+
+# Screenshots and scratch output
+*.png
+*.jpg
+
+# Local secrets — never commit your API key
+.env
+secrets.json
