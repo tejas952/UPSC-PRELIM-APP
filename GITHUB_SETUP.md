@@ -12,7 +12,7 @@ Two ways — pick one. **Option A** is the fastest; **Option B** keeps a local c
 4. Drag **everything from this folder** in — including `.nojekyll`, `.gitignore`, `.github`, `downloads/`, `index.html`.
    * Hidden files matter: if your file picker hides them, use Option B.
 5. **Commit changes**.
-6. **Settings → Pages → Build and deployment → Source: `GitHub Actions`** (the included workflow will deploy on the next push). If you prefer no Actions: set **Source: Deploy from a branch → main → / (root)** and save.
+6. **Settings → Pages → Build and deployment → Source: `Deploy from a branch`** → Branch: **`main`** → Folder: **`/ (root)`** → **Save**.
 7. Wait ~1 minute. Your app is live at:
 
 ```
@@ -38,7 +38,7 @@ If GitHub asks for a password, use a **Personal Access Token** instead:
 <https://github.com/settings/tokens> → *Generate new token (classic)* → tick **`repo`** → copy the token → paste it as the password.
 (Or install the `gh` CLI once: `gh auth login`, then `gh repo create upsc-prelims --public --source=. --push`.)
 
-Then enable Pages: **Settings → Pages → Source: GitHub Actions** (or `main` / root).
+Then enable Pages: **Settings → Pages → Source: Deploy from a branch → `main` → `/ (root)` → Save**.
 
 ### Using the helper script
 
@@ -56,14 +56,14 @@ It initialises the repo if needed, commits, sets the remote and pushes.
 | Task | How |
 |---|---|
 | Install on phone | Open the Pages URL → Chrome **⋮ → Add to Home screen** / Safari **Share → Add to Home Screen** |
-| Update the app | Replace `index.html`, bump `CACHE` in `sw.js` (e.g. `v4` → `v5`), commit and push |
+| Update the app | Replace `index.html`, bump `CACHE` in `sw.js` (e.g. `v4` → `v5`), commit and push — Pages redeploys itself |
 | Download the file | Pages URL + `/index.html` → **⤓ Download raw file**, or clone the repo |
 | Keep it private | Repo **Settings → General → Danger Zone → Change visibility → Private** (Pages then needs a paid plan; the downloaded file still works) |
 | Custom domain | **Settings → Pages → Custom domain** |
 
 ## Troubleshooting
 
-- **404 on Pages** — check that `index.html` sits at the **root** of the branch, and that the Pages source is set.
+- **404 on Pages** — check that `index.html` sits at the **root** of the branch, and that Pages is set to `main` / root.
 - **Page loads but is blank** — hard-refresh; the service worker may be serving an old copy. Bump `CACHE` in `sw.js`.
 - **"Add to Home screen" missing** — the site must be served over **https** (the Pages URL is), not opened as a local file.
 - **AI says "set up your mentor"** — expected: the public copy ships key-free. Paste your key once; it stays in your browser.

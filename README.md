@@ -63,8 +63,8 @@ index.html                  the whole app (single file, ~2.6 MB)
 manifest.webmanifest        install metadata (name, icon, theme)
 sw.js                       service worker → offline after first load
 icon.svg                    app icon
-nojekyll (.nojekyll)        tells GitHub Pages to serve files as-is
-.github/workflows/pages.yml auto-deploy to GitHub Pages on every push
+.nojekyll                   tells GitHub Pages to serve files as-is
+                            (Pages is set to deploy from the main branch, root folder)
 downloads/
   UPSC_Prelims_Complete_Notes.pdf / .docx       printable handbook
   UPSC_Prelims_PYQ_..._Questions_and_Answer_Key.pdf / .docx
